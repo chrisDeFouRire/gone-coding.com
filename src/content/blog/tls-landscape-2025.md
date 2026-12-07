@@ -1,6 +1,6 @@
 ---
 title: "The TLS landscape after ballot SC-081"
-description: "Certificate lifetimes are dropping from 398 days to 47 by 2029, and domain validation reuse drops even faster. What the CA/Browser Forum schedule means in practice, and what to do before March 2026."
+description: "Certificate lifetimes drop from 398 days to 47 by 2029. What the CA/Browser Forum schedule means in practice, and what to do before March 2026."
 pubDate: 2025-06-10
 heroImage: "/blog/tls-landscape-2025.jpg"
 tags: ["security", "tls", "sslboard"]

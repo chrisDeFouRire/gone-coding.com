@@ -1,6 +1,6 @@
 ---
 title: "Introducing SSLBoard"
-description: "SSLBoard is a hosted certificate monitor: point it at a domain and it builds a live inventory of every certificate, tracks expiry, and flags misconfigurations. No agents, no account to start."
+description: "SSLBoard is a hosted certificate monitor. Point it at a domain to get a live inventory of every certificate, expiry tracking and misconfiguration alerts."
 pubDate: 2025-01-15
 heroImage: "/blog/sslboard-launch.jpg"
 tags: ["sslboard", "security", "ssl"]
