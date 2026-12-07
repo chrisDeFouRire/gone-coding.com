@@ -1,0 +1,1 @@
+{ "site": "https://gone-coding.com", "dist": "dist", "build": "npm run build" }
