@@ -1,60 +1,9 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import { products } from '@/data/products';
 
-const products = [
-  {
-    name: 'SSLBoard',
-    url: 'https://sslboard.com',
-    hostname: 'sslboard.com',
-    color: '#f59e0b',
-    description: 'Agentless TLS auditing. Type a domain and get a full certificate and security report in minutes. No agents, no account.',
-  },
-  {
-    name: 'QCReady',
-    url: 'https://qcready.com',
-    hostname: 'qcready.com',
-    color: '#22c55e',
-    description: 'Ready for post-quantum TLS? Check in seconds whether your servers support quantum-safe key exchange.',
-  },
-  {
-    name: 'SSLCalendar',
-    url: 'https://sslcalendar.com',
-    hostname: 'sslcalendar.com',
-    color: '#3b82f6',
-    description: 'Never miss a certificate expiration again. A clear calendar view of your SSL landscape.',
-  },
-  {
-    name: 'quickS3',
-    url: 'https://quicks3.com',
-    hostname: 'quicks3.com',
-    color: '#a855f7',
-    description: 'Easy S3 access for teams. Browse, upload, and download files without sharing admin credentials.',
-  },
-  {
-    name: 'HappySouls',
-    url: 'https://happysouls.app',
-    hostname: 'happysouls.app',
-    color: '#f43f5e',
-    description: 'Preserve your life story. AI-guided interviews that turn memories into written chapters, recordings, and a printable book.',
-  },
-  {
-    name: 'TwinBrix',
-    url: 'https://twinbrix.app',
-    hostname: 'twinbrix.app',
-    color: '#14b8a6',
-    description: 'Online multiplayer breakout. Race a friend or a random opponent to clear your bricks first.',
-  },
-];
-
-const tickerItems = [
-  { hostname: 'sslboard.com', status: 'ONLINE' },
-  { hostname: 'qcready.com', status: 'ONLINE' },
-  { hostname: 'sslcalendar.com', status: 'WATCHING' },
-  { hostname: 'quicks3.com', status: 'ONLINE' },
-  { hostname: 'happysouls.app', status: 'LISTENING' },
-  { hostname: 'twinbrix.app', status: 'PLAYABLE' },
-];
+const tickerItems = products.map((p) => p.hostname);
 
 const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -66,7 +15,7 @@ const jsonLd = {
   "name": "Gone Coding Ltd.",
   "url": "https://gone-coding.com",
   "logo": "https://gone-coding.com/favicon.svg",
-  "description": "Software engineering company based in Hong Kong, building developer tools and web infrastructure.",
+  "description": "Software engineering company building developer tools and web infrastructure.",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Unit 1603, The L. Plaza, 367-375 Queen's Road Central",
@@ -80,7 +29,13 @@ const jsonLd = {
     "contactType": "customer support",
     "email": "chris@gone-coding.com"
   },
-  "sameAs": products.map(p => p.url)
+  "owns": products.map(p => ({
+    "@type": "SoftwareApplication",
+    "name": p.name,
+    "url": p.url,
+    "applicationCategory": "DeveloperApplication",
+    "description": p.description
+  }))
 };
 
 function formatDate(date: Date): string {
@@ -92,22 +47,18 @@ function formatDate(date: Date): string {
 }
 ---
 
-<Layout title="We build software" description="Gone Coding Ltd. builds developer tools and web infrastructure from Hong Kong, including SSLBoard, QCReady, SSLCalendar, quickS3, HappySouls and TwinBrix.">
+<Layout title="We build software" description="Gone Coding Ltd. builds developer tools and web infrastructure, including SSLBoard, QCReady, SSLCalendar, quickS3 and HappySouls.">
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <section class="mx-auto max-w-6xl px-6 pt-20 pb-16 sm:pt-28">
-    <p class="flex items-center gap-2.5 font-mono text-[13px] text-muted-foreground">
-      <span class="inline-block size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
-      Hong Kong <span id="hk-clock" class="text-foreground">UTC+8</span>
-    </p>
-    <h1 class="mt-8 font-display uppercase leading-[0.95] tracking-wide text-[clamp(3.5rem,11vw,8.5rem)]">
+    <h1 class="font-display uppercase leading-[0.95] tracking-wide text-[clamp(3.5rem,11vw,8.5rem)]">
       We build<br />
       <span class="neon">software.</span><span class="caret" aria-hidden="true"></span>
     </h1>
     <p class="mt-10 max-w-xl text-lg leading-relaxed text-muted-foreground">
-      Gone Coding Ltd. is a software engineering company in Hong Kong.
-      We ship small, sharp tools for the modern web. Most of them keep
-      watch over certificates, buckets, and breakouts.
+      Gone Coding Ltd. is a software engineering company. We ship small,
+      sharp tools for the modern web. Most of them keep watch over
+      certificates, buckets, and the things teams forget to renew.
     </p>
   </section>
 
@@ -115,10 +66,9 @@ function formatDate(date: Date): string {
     <div class="ticker-track font-mono text-[13px]">
       {[0, 1].map(() => (
         <div class="flex shrink-0">
-          {tickerItems.map((item) => (
+          {tickerItems.map((hostname) => (
             <span class="mr-14 flex items-center gap-3">
-              <span class="text-muted-foreground">{item.hostname}</span>
-              <span class="text-primary">{item.status}</span>
+              <span class="text-muted-foreground">{hostname}</span>
               <span class="ml-11 text-border">◆</span>
             </span>
           ))}
@@ -184,11 +134,10 @@ function formatDate(date: Date): string {
   </section>
 
   <section id="about" aria-labelledby="about-heading" class="mx-auto max-w-6xl scroll-mt-24 px-6 pb-28">
-    <div class="flex items-baseline justify-between gap-6 pb-4">
+    <div class="pb-4">
       <h2 id="about-heading" class="font-mono text-[13px] text-muted-foreground">About</h2>
-      <span class="font-mono text-[13px] text-primary">HK</span>
     </div>
-    <div class="grid gap-10 border-t border-border/60 pt-10 md:grid-cols-2">
+    <div class="border-t border-border/60 pt-10">
       <div>
         <p class="max-w-md leading-relaxed text-muted-foreground">
           We are a small company that prefers shipping to meeting. Our focus is
@@ -199,31 +148,7 @@ function formatDate(date: Date): string {
           chris@gone-coding.com
         </a>
       </div>
-      <div class="font-mono text-[13px] leading-loose text-muted-foreground md:justify-self-end">
-        <p class="text-foreground">Gone Coding Ltd.</p>
-        <p>Unit 1603, The L. Plaza</p>
-        <p>367–375 Queen's Road Central</p>
-        <p>Sheung Wan, Hong Kong</p>
-      </div>
     </div>
   </section>
 </Layout>
 
-<script is:inline>
-  (function () {
-    var el = document.getElementById('hk-clock');
-    if (!el) return;
-    var fmt = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Hong_Kong',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
-    });
-    function tick() {
-      el.textContent = fmt.format(new Date()) + ' HKT';
-    }
-    tick();
-    setInterval(tick, 1000);
-  })();
-</script>

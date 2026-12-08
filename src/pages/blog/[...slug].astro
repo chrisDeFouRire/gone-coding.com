@@ -18,7 +18,7 @@ const postUrl = `https://gone-coding.com/blog/${slug}/`;
 
 const ogImage = post.data.heroImage
   ? new URL(post.data.heroImage, Astro.site).href
-  : new URL('/og-default.svg', Astro.site).href;
+  : new URL('/og-default.png', Astro.site).href;
 
 const jsonLd = {
   "@context": "https://schema.org",

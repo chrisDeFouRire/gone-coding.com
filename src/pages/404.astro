@@ -1,0 +1,24 @@
+---
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout
+  title="Page not found"
+  description="That page does not exist on gone-coding.com. Head back to the home page for our products, or to the blog for notes on TLS and certificates."
+>
+  <section class="mx-auto flex max-w-6xl flex-col items-start px-6 pt-24 pb-28 sm:pt-32">
+    <p class="font-mono text-[13px] text-primary">404</p>
+    <h1 class="mt-6 font-display uppercase leading-[0.95] tracking-wide text-[clamp(2.75rem,8vw,6rem)]">
+      Nothing<br />here.
+    </h1>
+    <p class="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">
+      The page you asked for does not exist, or it moved. No certificate was
+      harmed in the making of this error.
+    </p>
+    <nav class="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[13px]" aria-label="Recovery links">
+      <a href="/" class="text-foreground underline decoration-primary/60 underline-offset-4 transition-colors hover:decoration-primary">Home</a>
+      <a href="/#products" class="text-foreground underline decoration-primary/60 underline-offset-4 transition-colors hover:decoration-primary">Products</a>
+      <a href="/blog/" class="text-foreground underline decoration-primary/60 underline-offset-4 transition-colors hover:decoration-primary">Blog</a>
+    </nav>
+  </section>
+</Layout>

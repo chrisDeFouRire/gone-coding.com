@@ -1,6 +1,6 @@
 # gone-coding.com
 
-Portfolio website for [Gone Coding Ltd.](https://gone-coding.com), a software engineering company based in Hong Kong.
+Portfolio website for [Gone Coding Ltd.](https://gone-coding.com), a software engineering company.
 
 Built with [Astro](https://astro.build), React, TailwindCSS v4, and shadcn/ui. Deployed to Cloudflare Workers.
 
@@ -8,11 +8,11 @@ Built with [Astro](https://astro.build), React, TailwindCSS v4, and shadcn/ui. D
 
 | Product | Description |
 |---|---|
-| [SSLBoard](https://sslboard.com) | Certificate Lifecycle Management |
-| [QCReady](https://qcready.com) | Quality control automation |
+| [SSLBoard](https://sslboard.com) | Agentless TLS auditing |
+| [QCReady](https://qcready.com) | Post-quantum TLS readiness checks |
 | [SSLCalendar](https://sslcalendar.com) | SSL certificate expiration calendar |
-| [EzS3](https://ezs3.net) | S3 bucket management |
-| [TwinBrix](https://twinbrix.app) | Building blocks tool |
+| [quickS3](https://quicks3.com) | S3 access for teams |
+| [HappySouls](https://happysouls.app) | AI-guided life story interviews |
 
 ## Development
 
@@ -34,9 +34,10 @@ Static site deployed via Cloudflare Workers. Build with `npm run build`, then de
 src/
 ├── components/     # React components (ThemeToggle, UI)
 ├── content/blog/   # Blog posts (Markdown)
+├── data/           # products.ts: single source of truth for the product list
 ├── layouts/        # Astro layouts
-├── pages/          # Routes (index, blog/)
+├── pages/          # Routes (index, blog/, 404, rss.xml, robots.txt)
 ├── styles/         # Global CSS (TailwindCSS)
 └── content.config.ts
-public/             # Static assets (favicon, OG images, blog thumbnails)
+public/             # Static assets (favicon, OG image, blog thumbnails)
 ```

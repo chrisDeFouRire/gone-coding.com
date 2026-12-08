@@ -30,6 +30,6 @@ There is a commercial argument for this too, though it was not the original moti
 
 ## The current roster
 
-Today the company runs six products: three certificate and TLS tools (SSLBoard, QCReady, SSLCalendar), an S3 file browser for teams (quickS3), an AI interviewer that turns a relative's memories into a book (HappySouls), and a multiplayer breakout game (TwinBrix), because if you only build serious things you get weird in the wrong way.
+Today the company runs five products: three certificate and TLS tools (SSLBoard, QCReady, SSLCalendar), an S3 file browser for teams (quickS3), and an AI interviewer that turns a relative's memories into a book (HappySouls).
 
 The roster is diverse but every product passed the same three checks. If future products hold to them too, we will consider the philosophy a success. And if you find one of our tools solving a problem you thought needed a platform, we would love to hear about it: chris@gone-coding.com.
