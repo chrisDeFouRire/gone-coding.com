@@ -8,10 +8,10 @@ Built with [Astro](https://astro.build), React, TailwindCSS v4, and shadcn/ui. D
 
 | Product | Description |
 |---|---|
-| [SSLBoard](https://sslboard.com) | Agentless TLS auditing |
-| [QCReady](https://qcready.com) | Post-quantum TLS readiness checks |
-| [SSLCalendar](https://sslcalendar.com) | SSL certificate expiration calendar |
-| [quickS3](https://quicks3.com) | S3 access for teams |
+| [SSLBoard](https://sslboard.com) | Agentless TLS and certificate auditing |
+| [QCReady](https://qcready.com) | Post-quantum TLS readiness, servers and visitors |
+| [SSLCalendar](https://sslcalendar.com) | Certificate expiry as a calendar feed |
+| [quickS3](https://quicks3.com) | S3 sharing for teams, customers and AI agents |
 | [HappySouls](https://happysouls.app) | AI-guided life story interviews |
 
 ## Development
